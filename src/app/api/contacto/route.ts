@@ -30,7 +30,7 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#039;");
 }
 
-// Para el asunto: texto plano en una sola línea (sin saltos de línea)
+// Una sola línea para el asunto.
 function oneLine(value: string): string {
   return value.replace(/[\r\n\t\f\v]+/g, " ").trim();
 }
@@ -45,13 +45,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 });
   }
 
-  // Campo trampa: los humanos no lo ven; si viene lleno, es un bot.
-  // Respondemos "éxito" sin enviar nada para no darle pistas.
+  // Campo trampa: si viene lleno es un bot. Se responde éxito sin enviar.
   if (typeof body.sitio === "string" && body.sitio.trim() !== "") {
     return NextResponse.json({ success: true }, { status: 200 });
   }
 
-  // Normalizamos: solo texto, recortado y con longitud máxima
   const data = {} as Record<Campo, string>;
   for (const campo of Object.keys(LIMITS) as Campo[]) {
     const raw = body[campo];
@@ -83,7 +81,7 @@ export async function POST(request: Request) {
 
   const resend = new Resend(process.env.RESEND_API_KEY);
 
-  // El remitente debe ser una dirección de un dominio verificado en Resend.
+  // El dominio debe estar verificado en Resend.
   const fromAddress = process.env.RESEND_FROM_EMAIL || "Sitio Web Gaudencio <onboarding@resend.dev>";
   const toAddress = process.env.CONTACT_TO_EMAIL || DEFAULT_TO;
 
@@ -111,7 +109,6 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      // El detalle se queda en los logs; al visitante no se le muestran datos internos
       console.error("Resend rechazó el envío:", error.message);
       return NextResponse.json(
         { error: "No se pudo enviar la solicitud. Intenta de nuevo más tarde." },

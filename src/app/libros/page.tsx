@@ -5,7 +5,7 @@ import { books, Book } from "@/app/data/libros";
 import BookCard from "@/components/BookCard";
 import Toast from "@/components/Toast";
 
-// --- Compra temporal por correo (mientras no hay pagos en línea) ---
+// Compra por correo mientras no hay pago en línea.
 
 function mensajeDeCompra(book: Book) {
   return {
@@ -14,7 +14,7 @@ function mensajeDeCompra(book: Book) {
   };
 }
 
-// Abre la ventana de redacción de Gmail con destinatario, asunto y mensaje ya escritos
+// Abre Gmail con el mensaje ya escrito.
 function gmailUrl(book: Book) {
   const { asunto, cuerpo } = mensajeDeCompra(book);
   return (
@@ -25,7 +25,7 @@ function gmailUrl(book: Book) {
   );
 }
 
-// Abre la app de correo predeterminada del dispositivo (en Android suele ser Gmail)
+// Abre la app de correo del dispositivo.
 function mailtoUrl(book: Book) {
   const { asunto, cuerpo } = mensajeDeCompra(book);
   return `mailto:${book.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
@@ -35,7 +35,6 @@ export default function LibrosPage() {
   const [buyItem, setBuyItem] = useState<Book | null>(null);
   const [showToast, setShowToast] = useState(false);
 
-  // Cerrar el modal con la tecla Escape
   useEffect(() => {
     if (!buyItem) return;
     const onKey = (e: KeyboardEvent) => {
@@ -45,7 +44,6 @@ export default function LibrosPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [buyItem]);
 
-  // Ocultar el aviso automáticamente
   useEffect(() => {
     if (!showToast) return;
     const t = setTimeout(() => setShowToast(false), 4000);
@@ -57,7 +55,7 @@ export default function LibrosPage() {
       await navigator.clipboard.writeText(email);
       setShowToast(true);
     } catch {
-      // Si el navegador no permite copiar, el correo sigue visible y seleccionable
+      // Si no se puede copiar, el correo sigue visible.
     }
   };
 
@@ -65,19 +63,16 @@ export default function LibrosPage() {
     <div className="min-h-screen bg-[#F8F9FA]">
       <div className="max-w-6xl mx-auto px-6 py-24 text-[#1F3A5F]">
 
-        {/* Hero */}
         <section className="max-w-3xl mb-16 mx-auto text-center md:text-left">
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
             Libros para acompañar la crianza
           </h1>
-          {/* Línea decorativa */}
           <div className="w-16 h-[4px] bg-[#E85D2A] mt-4 mb-6 rounded-full mx-auto md:mx-0"></div>
           <p className="text-lg md:text-xl text-[#4F6572] leading-relaxed">
             Explora nuestra colección diseñada para una crianza respetuosa.
           </p>
         </section>
 
-        {/* Libros */}
         <section className="flex flex-wrap justify-center gap-10 mb-24 max-w-6xl mx-auto">
           {books.map((book) => (
             <div
@@ -90,7 +85,6 @@ export default function LibrosPage() {
         </section>
       </div>
 
-      {/* Modal de compra por correo */}
       {buyItem && (
         <div
           className="fixed inset-0 bg-[#1F3A5F]/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"

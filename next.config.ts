@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
-// Encabezados de seguridad para todas las páginas.
-// (Los archivos de /public y /_next/static los sirve Cloudflare directamente; ver public/_headers)
+// Los archivos de /public y /_next/static usan public/_headers.
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -11,11 +10,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // No anunciar "X-Powered-By: Next.js"
   poweredByHeader: false,
 
-  // Las imágenes se sirven tal cual desde /public (ya están optimizadas).
-  // Evita depender del optimizador de imágenes de Next/Cloudflare Images.
   images: { unoptimized: true },
 
   async headers() {

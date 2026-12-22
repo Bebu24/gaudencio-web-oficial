@@ -2,12 +2,10 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { books } from "@/app/data/libros";
 
-// URL pública del sitio. Nunca se toma de los encabezados de la petición
-// (se podrían falsificar para redirigir al comprador a otro sitio).
+// No se toma de los encabezados porque se pueden falsificar.
 const SITE_URL = (process.env.NEXT_PUBLIC_URL || "https://www.gaudenciorodriguez.com").replace(/\/+$/, "");
 
 export async function POST(req: Request) {
-  // Si falta la llave de Stripe, fallamos de forma controlada
   const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
   if (!stripeSecretKey) {
     console.error("STRIPE_SECRET_KEY no está configurada");
@@ -17,8 +15,7 @@ export async function POST(req: Request) {
     );
   }
 
-  // El navegador solo manda el ID del producto.
-  // Precio, título e imagen salen del catálogo del servidor: no se pueden manipular.
+  // El navegador solo manda el ID; el precio sale del servidor.
   let id: unknown;
   try {
     ({ id } = await req.json());
@@ -31,8 +28,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Producto no encontrado." }, { status: 400 });
   }
 
-  // Creamos el cliente aquí (no al nivel del archivo) para que el build no necesite la llave.
-  // En Cloudflare Workers, Stripe debe usar fetch como cliente HTTP.
+  // Se crea aquí para que el build no necesite la llave.
+  // Workers requiere el cliente HTTP con fetch.
   const stripe = new Stripe(stripeSecretKey, {
     apiVersion: "2026-02-25.clover",
     httpClient: Stripe.createFetchHttpClient(),
@@ -44,7 +41,7 @@ export async function POST(req: Request) {
       line_items: [
         {
           price_data: {
-            currency: "mxn", // Cobramos en Pesos Mexicanos
+            currency: "mxn",
             product_data: {
               name: book.title,
               images: [`${SITE_URL}${book.image}`],

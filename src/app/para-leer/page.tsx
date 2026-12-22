@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-// src/app/para-leer/page.tsx
 import { articles } from "@/app/data/paraleer";
 
 export const metadata: Metadata = { title: "Para leer" };
@@ -9,7 +8,6 @@ export default function ArticulosPage() {
     <div className="bg-[#F8F9FA] min-h-screen">
       <div className="max-w-6xl mx-auto px-6 py-24 text-[#1F3A5F]">
         
-        {/* Encabezado */}
         <section className="max-w-3xl mb-16">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
             Para leer con calma
@@ -22,7 +20,6 @@ export default function ArticulosPage() {
           </p>
         </section>
 
-        {/* Grid de artículos (Tu diseño dinámico) */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {articles.map((a) => (
             <article
@@ -43,7 +40,6 @@ export default function ArticulosPage() {
               </div>
 
               <div className="mt-8">
-                {/* Aquí cambiamos <Link> por <a> para abrir la pestaña externa */}
                 <a
                   href={a.link}
                   target="_blank"
@@ -58,7 +54,6 @@ export default function ArticulosPage() {
           ))}
         </section>
 
-        {/* Bloque editorial final */}
         <section className="mt-24 max-w-4xl border-t border-gray-200 pt-10">
           <p className="text-[#4F6572] text-lg leading-relaxed italic">
             &quot;Estos textos forman parte de un trabajo continuo de divulgación

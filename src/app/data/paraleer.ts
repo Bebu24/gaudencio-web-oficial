@@ -1,5 +1,3 @@
-// src/app/data/paraleer.ts
-
 export const articles = [
   {
     id: "beneficios-crianza",

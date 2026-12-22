@@ -12,7 +12,6 @@ export default function Navbar() {
     <nav className="fixed top-0 left-0 right-0 bg-[#1F3A5F]/95 backdrop-blur-md z-40 border-b border-white/10 shadow-md">
       <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
         
-        {/* Logo / Nombre */}
         <Link
           href="/"
           className="font-extrabold tracking-wide text-lg text-[#F9F6F1] hover:text-white transition-colors"
@@ -20,7 +19,6 @@ export default function Navbar() {
           Gaudencio Rodríguez J.
         </Link>
 
-        {/* --- MENÚ ESCRITORIO --- */}
         <div className="hidden md:flex gap-8 items-center">
           <Link href="/sobre-mi" className="relative group py-1">
             <span className="text-[#F9F6F1] text-sm md:text-base font-semibold tracking-wider transition-colors group-hover:text-white">
@@ -58,7 +56,6 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* --- BOTÓN MENÚ MÓVIL --- */}
         <button
           type="button"
           className="md:hidden text-[#F9F6F1] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D2A] rounded-md"
@@ -79,7 +76,6 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* --- MENÚ DESPLEGABLE MÓVIL --- */}
       <div
         id="menu-movil"
         className={`md:hidden bg-[#1F3A5F] overflow-hidden transition-all duration-300 ease-in-out ${

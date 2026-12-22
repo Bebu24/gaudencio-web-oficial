@@ -12,7 +12,7 @@ const FORM_VACIO = {
   ciudad: "",
   numeroParticipantes: "",
   mensaje: "",
-  sitio: "", // Campo trampa anti-bots (oculto para las personas)
+  sitio: "", // Campo trampa contra bots.
 };
 
 type Estado = { tipo: "enviando" | "ok" | "error"; texto: string } | null;
@@ -153,7 +153,6 @@ export default function ContratacionesPage() {
               </span>
             )}
           </div>
-          {/* Campo trampa: invisible para personas; si un bot lo llena, el servidor descarta el envío */}
           <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
             <label htmlFor="sitio">No llenar este campo</label>
             <input

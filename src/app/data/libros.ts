@@ -1,12 +1,10 @@
-// src/app/data/libros.ts
-
 export interface Book {
   id: string;
   title: string;
   price: number;
   image: string;
   description: string;
-  /** Correo al que se envían las solicitudes de compra de este libro (temporal, mientras no hay pagos en línea) */
+  /** Recibe las solicitudes de compra mientras no hay pago en línea. */
   email: string;
 }
 

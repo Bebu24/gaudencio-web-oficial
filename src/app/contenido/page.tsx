@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Contenido" };
 
 export default function ContenidoPage() {
-  // Aquí guardamos los datos reales de los videos de Gaudencio
   const videos = [
     {
       id: 1,
@@ -34,13 +33,11 @@ export default function ContenidoPage() {
   return (
     <div className="min-h-screen bg-[#F8F9FA]">
       
-      {/* Hero */}
       <section className="max-w-6xl mx-auto px-6 pt-24 pb-14 text-[#1F3A5F]">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
           Contenido
         </h1>
 
-        {/* Línea decorativa con el color de acento */}
         <div className="w-16 h-[4px] bg-[#E85D2A] mt-4 mb-6 rounded-full"></div>
 
         <p className="text-lg md:text-xl text-[#4F6572] max-w-2xl leading-relaxed">
@@ -49,11 +46,9 @@ export default function ContenidoPage() {
         </p>
       </section>
 
-      {/* Lista de contenido usando tu diseño original */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="space-y-6">
           
-          {/* Usamos map() para generar las tarjetas automáticamente */}
           {videos.map((video) => (
             <div key={video.id} className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition">
               <h3 className="text-xl font-bold text-[#1F3A5F]">

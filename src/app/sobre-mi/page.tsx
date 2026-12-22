@@ -9,7 +9,6 @@ export default function SobreMiPage() {
     <div className="min-h-screen bg-[#F8F9FA]">
       <div className="max-w-6xl mx-auto px-6 py-24 text-[#1F3A5F]">
         
-        {/* Encabezado */}
         <section className="mb-12 max-w-3xl">
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
             Gaudencio Rodríguez Juárez
@@ -20,7 +19,6 @@ export default function SobreMiPage() {
           </p>
         </section>
 
-        {/* Bloque principal */}
         <section className="grid md:grid-cols-12 gap-10 items-start mb-20 bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-gray-100">
           <div className="md:col-span-4">
             <div className="relative aspect-square w-full overflow-hidden rounded-2xl shadow-lg border border-gray-200">
@@ -53,7 +51,6 @@ export default function SobreMiPage() {
           </div>
         </section>
 
-        {/* Bloque de Actualidad y Credibilidad */}
         <section className="bg-white rounded-3xl p-8 md:p-10 mb-10 shadow-sm border-l-4 border-l-[#1F3A5F] border border-y-gray-100 border-r-gray-100 relative">
           <h2 className="text-2xl md:text-3xl font-extrabold mb-4 text-[#E85D2A]">
             30 años promoviendo el buen trato a la infancia
@@ -63,7 +60,7 @@ export default function SobreMiPage() {
           </p>
         </section>
 
-        {/* Bloque Mi enfoque - NOTA: El 'scroll-mt-32' arregla el problema del ancla cubierta */}
+        {/* scroll-mt-32 compensa la altura del menú fijo. */}
         <section id="enfoque" className="bg-white rounded-3xl p-8 md:p-10 mb-16 shadow-sm border-l-4 border-l-[#E85D2A] border border-y-gray-100 border-r-gray-100 scroll-mt-32">
           <h2 className="text-2xl md:text-3xl font-extrabold mb-4 text-[#1F3A5F]">
             Mi enfoque
@@ -73,7 +70,6 @@ export default function SobreMiPage() {
           </p>
         </section>
 
-        {/* Botones de navegación */}
         <section className="border-t border-gray-200 pt-10 flex flex-col sm:flex-row gap-4 w-full justify-center md:justify-start">
           <Link href="/libros" className="px-8 py-3 rounded-full bg-[#E85D2A] text-white font-bold text-center hover:bg-[#C94F24] transition shadow-md sm:w-auto">
             Libros

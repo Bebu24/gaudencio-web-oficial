@@ -5,7 +5,6 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col font-sans">
       
-      {/* 1. HERO SECTION */}
       <section className="bg-[#F8F9FA] relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12 md:gap-20">
           
@@ -40,7 +39,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. ÁREAS DE ESPECIALIDAD (Diseño cuadrado con icono arriba) */}
 <section className="bg-white py-20 md:py-28 border-t border-gray-100">
   <div className="max-w-7xl mx-auto px-6">
     <div className="text-center mb-16">
@@ -49,7 +47,6 @@ export default function HomePage() {
     </div>
 
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-      {/* Tarjeta 1: Crianza */}
       <div className="bg-[#F8F9FA] p-8 rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow text-center flex flex-col items-center">
         <div className="bg-white p-4 rounded-xl shadow-sm text-[#E85D2A] mb-6">
           <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -62,7 +59,6 @@ export default function HomePage() {
         </p>
       </div>
 
-      {/* Tarjeta 2: Infancias */}
       <div className="bg-[#F8F9FA] p-8 rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow text-center flex flex-col items-center">
         <div className="bg-white p-4 rounded-xl shadow-sm text-[#E85D2A] mb-6">
           <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -75,7 +71,6 @@ export default function HomePage() {
         </p>
       </div>
 
-      {/* Tarjeta 3: Adopción */}
       <div className="bg-[#F8F9FA] p-8 rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow text-center flex flex-col items-center">
         <div className="bg-white p-4 rounded-xl shadow-sm text-[#E85D2A] mb-6">
           <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -88,7 +83,6 @@ export default function HomePage() {
         </p>
       </div>
 
-      {/* Tarjeta 4: Cuidados */}
       <div className="bg-[#F8F9FA] p-8 rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow text-center flex flex-col items-center">
         <div className="bg-white p-4 rounded-xl shadow-sm text-[#E85D2A] mb-6">
           <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -104,8 +98,6 @@ export default function HomePage() {
   </div>
 </section>
 
-      {/* 3. SECCIÓN SOBRE GAUDENCIO */}
-      {/* ... (Esta sección y los Testimonios permanecen igual) ... */}
       <section className="bg-[#1F3A5F] py-16 md:py-20 text-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-10 md:gap-16">
           <div className="flex-1 text-center md:text-left">
